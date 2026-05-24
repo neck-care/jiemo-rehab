@@ -1336,6 +1336,23 @@ const MODULES = [
   { name:'工位前庭协调', subtitle:'碎片时间', icon:'&#128187;', colorClass:'m4' }
 ];
 
+
+window.POSTURE_DATA = {
+  items: [
+    { id: 1, title: "抬头", keyPoint: "胸椎协同头部一起往上抬", detail: "寰枢椎上下活动度只有约10°，其余需要下颈椎段+胸椎协同。颈椎病人下颈椎段常反弓/椎间盘突出，胸椎需代偿更多。", icon: "⬆️" },
+    { id: 2, title: "低头", keyPoint: "收下巴低头，中下颈椎段不动", detail: "把东西推到桌子更远的地方，用眼球向下看。视力不好配眼镜，不要伸头凑近。洗澡时让水往头冲，不要低头让水冲脖子。", icon: "⬇️" },
+    { id: 3, title: "大幅低头场景", keyPoint: "屈髋，后背和脖子一条直线一起低下去", detail: "桌上/床上找东西、洗脸刷牙洗碗等场景。错误：仅低头、弯腰不弯腿。正确：屈髋，脊柱保持中立位整体前倾。", icon: "🔽" },
+    { id: 4, title: "左右转头", keyPoint: "先用眼睛转，再带动头往左右转", detail: "避免直接甩头。先用眼球转向目标方向，再带动头部缓慢转动，给前庭系统适应时间。", icon: "↔️" },
+    { id: 5, title: "看手机", keyPoint: "手机放在锁骨高度，收下巴低头", detail: "不要低头60度看手机。将手机举到锁骨高度，配合收下巴低头的姿势，用眼睛向下看。", icon: "📱" },
+    { id: 6, title: "电脑办公", keyPoint: "字体调大，屏幕和视线持平", detail: "字体调大避免头前倾找字。屏幕上沿与视线平齐，不要过高（会导致上颈段折叠）或过低。", icon: "💻" },
+    { id: 7, title: "大屏办公", keyPoint: "屏幕和视线持平即可", detail: "误区：不要因为之前低头多就把屏幕垫过高。正确：屏幕与视线持平，保持头颈中立位。", icon: "🖥️" },
+    { id: 8, title: "睡觉", keyPoint: "首选仰卧", detail: "首选仰卧位。侧睡通常是一侧肌肉紧张导致，需要配合松解和锻炼恢复平衡。", icon: "🛏️" },
+    { id: 9, title: "起床/躺下", keyPoint: "用手撑起身体，重新调整位置", detail: "避免用头抵着床蹭、脖子发力换位置。正确：用手支撑身体移动，保持头颈中立。", icon: "🔄" },
+    { id: 10, title: "电视/沙发", keyPoint: "后背完全靠住，脖子不悬空", detail: "后背完全靠住靠背，腰部有支撑。半躺时用颈枕支撑颈部，避免脖子悬空。", icon: "🛋️" },
+    { id: 11, title: "日常行走", keyPoint: "头顶悬线 + 鼻尖微扬 + 肩沉胛收 + 核心收紧", detail: "想象头顶有绳子向上提拉，鼻尖略高于水平线（不能多），肩膀下沉肩胛轻收，腹部核心微收紧。", icon: "🚶" }
+  ]
+};
+
 // ==================== STATE ====================
 let state = {
   completedDates: {},
@@ -1433,7 +1450,7 @@ function confirmAction() {
 function renderPostureList() {
   const list = document.getElementById('posture-list');
   if (!list || !window.POSTURE_DATA) return;
-  list.innerHTML = POSTURE_DATA.items.map(item => `
+  list.innerHTML = window.POSTURE_DATA.items.map(item => `
     <div class="posture-item" data-id="${item.id}">
       <div class="posture-item-header">
         <span class="posture-item-icon">${item.icon}</span>
